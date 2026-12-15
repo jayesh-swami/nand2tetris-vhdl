@@ -11,5 +11,5 @@ CHIP Not {
     OUT out;
 
     PARTS:
-    Nand (a=a, b=a, out=out);
+    //// Replace this comment with your code.
 }

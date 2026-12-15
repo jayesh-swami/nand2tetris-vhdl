@@ -12,10 +12,5 @@ CHIP DMux {
     OUT a, b;
 
     PARTS:
-    PARTS:
-    Not(in= sel, out= notSel);
-    And(a= in, b= notSel, out= inAndNotSel);
-    And(a= in, b= sel, out= inAndSel);
-    Or(a= inAndNotSel, b= false, out= a);
-    Or(a= inAndSel, b= false, out= b);
+    //// Replace this comment with your code.
 }
