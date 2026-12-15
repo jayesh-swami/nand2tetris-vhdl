@@ -1,0 +1,38 @@
+-- Checks not_gate against the course's expected outputs in projects/1/Not.cmp
+library ieee;
+use ieee.std_logic_1164.all;
+
+use std.textio.all;
+use work.cmp_reader.all;
+
+entity not_gate_tb is
+end entity;
+
+architecture test of not_gate_tb is
+    signal a : std_logic;
+    signal y : std_logic;
+begin
+    dut: entity work.not_gate port map (a => a, y => y);
+
+    process
+        file expected : text open read_mode is "projects/1/Not.cmp";
+        variable row : line;
+        variable a_v : std_logic;
+        variable want_y : std_logic;
+        variable rows, failures : natural := 0;
+    begin
+        readline(expected, row); -- skip the header
+        while not endfile(expected) loop
+            readline(expected, row);
+            next when row'length = 0;
+            next_bits(row, a_v);
+            next_bits(row, want_y);
+            a <= a_v;
+            wait for 1 ns;
+            rows := rows + 1;
+            check("y", to_string(y), to_string(want_y), "a=" & to_string(a), failures);
+        end loop;
+        finish_test("not_gate", rows, failures);
+        wait;
+    end process;
+end architecture;
