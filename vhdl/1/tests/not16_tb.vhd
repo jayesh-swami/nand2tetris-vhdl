@@ -1,4 +1,4 @@
--- Checks not16 against the course's expected outputs in projects/1/Not16.cmp
+-- Checks not16 against the course's expected outputs in vhdl/1/tests/expected/Not16.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -15,7 +15,7 @@ begin
     dut: entity work.not16 port map (a => a, y => y);
 
     process
-        file expected : text open read_mode is "projects/1/Not16.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/Not16.cmp";
         variable row : line;
         variable a_v : std_logic_vector(15 downto 0);
         variable want_y : std_logic_vector(15 downto 0);

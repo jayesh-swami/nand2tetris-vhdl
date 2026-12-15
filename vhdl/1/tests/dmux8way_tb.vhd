@@ -1,4 +1,4 @@
--- Checks dmux8way against the course's expected outputs in projects/1/DMux8Way.cmp
+-- Checks dmux8way against the course's expected outputs in vhdl/1/tests/expected/DMux8Way.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -23,7 +23,7 @@ begin
     dut: entity work.dmux8way port map (i => i, sel => sel, a => a, b => b, c => c, d => d, e => e, f => f, g => g, h => h);
 
     process
-        file expected : text open read_mode is "projects/1/DMux8Way.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/DMux8Way.cmp";
         variable row : line;
         variable i_v : std_logic;
         variable sel_v : std_logic_vector(2 downto 0);

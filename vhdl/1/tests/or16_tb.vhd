@@ -1,4 +1,4 @@
--- Checks or16 against the course's expected outputs in projects/1/Or16.cmp
+-- Checks or16 against the course's expected outputs in vhdl/1/tests/expected/Or16.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -16,7 +16,7 @@ begin
     dut: entity work.or16 port map (a => a, b => b, y => y);
 
     process
-        file expected : text open read_mode is "projects/1/Or16.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/Or16.cmp";
         variable row : line;
         variable a_v : std_logic_vector(15 downto 0);
         variable b_v : std_logic_vector(15 downto 0);

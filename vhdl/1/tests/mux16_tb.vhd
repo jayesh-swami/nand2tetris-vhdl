@@ -1,4 +1,4 @@
--- Checks mux16 against the course's expected outputs in projects/1/Mux16.cmp
+-- Checks mux16 against the course's expected outputs in vhdl/1/tests/expected/Mux16.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -17,7 +17,7 @@ begin
     dut: entity work.mux16 port map (a => a, b => b, sel => sel, y => y);
 
     process
-        file expected : text open read_mode is "projects/1/Mux16.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/Mux16.cmp";
         variable row : line;
         variable a_v : std_logic_vector(15 downto 0);
         variable b_v : std_logic_vector(15 downto 0);

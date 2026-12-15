@@ -1,4 +1,4 @@
--- Checks dmux4way against the course's expected outputs in projects/1/DMux4Way.cmp
+-- Checks dmux4way against the course's expected outputs in vhdl/1/tests/expected/DMux4Way.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -19,7 +19,7 @@ begin
     dut: entity work.dmux4way port map (i => i, sel => sel, a => a, b => b, c => c, d => d);
 
     process
-        file expected : text open read_mode is "projects/1/DMux4Way.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/DMux4Way.cmp";
         variable row : line;
         variable i_v : std_logic;
         variable sel_v : std_logic_vector(1 downto 0);

@@ -1,4 +1,4 @@
--- Checks or_gate against the course's expected outputs in projects/1/Or.cmp
+-- Checks or_gate against the course's expected outputs in vhdl/1/tests/expected/Or.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -16,7 +16,7 @@ begin
     dut: entity work.or_gate port map (a => a, b => b, y => y);
 
     process
-        file expected : text open read_mode is "projects/1/Or.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/Or.cmp";
         variable row : line;
         variable a_v : std_logic;
         variable b_v : std_logic;

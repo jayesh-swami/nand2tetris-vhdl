@@ -1,4 +1,4 @@
--- Checks or8way against the course's expected outputs in projects/1/Or8Way.cmp
+-- Checks or8way against the course's expected outputs in vhdl/1/tests/expected/Or8Way.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -15,7 +15,7 @@ begin
     dut: entity work.or8way port map (a => a, y => y);
 
     process
-        file expected : text open read_mode is "projects/1/Or8Way.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/Or8Way.cmp";
         variable row : line;
         variable a_v : std_logic_vector(7 downto 0);
         variable want_y : std_logic;

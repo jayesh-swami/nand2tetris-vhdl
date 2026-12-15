@@ -1,4 +1,4 @@
--- Checks not_gate against the course's expected outputs in projects/1/Not.cmp
+-- Checks not_gate against the course's expected outputs in vhdl/1/tests/expected/Not.cmp
 library ieee;
 use ieee.std_logic_1164.all;
 
@@ -15,7 +15,7 @@ begin
     dut: entity work.not_gate port map (a => a, y => y);
 
     process
-        file expected : text open read_mode is "projects/1/Not.cmp";
+        file expected : text open read_mode is "vhdl/1/tests/expected/Not.cmp";
         variable row : line;
         variable a_v : std_logic;
         variable want_y : std_logic;
